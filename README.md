@@ -24,6 +24,35 @@ compatible Expo client and ADB, forward the API port with
 `adb reverse tcp:18765 tcp:18765` and start Expo. The benchmark did not execute
 on an Android device.
 
+## Sync and conflict walkthrough
+
+1. Run the API and web client. Stop the API, add an incident, and reload the
+   page. The row should still be marked pending.
+2. Restart the API and select **Sync now**. The pending edit should become
+   visible as a synchronized record.
+3. Open a private browser window, synchronize the same incident, and edit
+   it in both windows. Sync the first client's edit, then sync the second.
+   Review the local and server versions shown for the second client.
+4. Select **Use server** to accept the current server value. Select **Keep mine**
+   to enqueue your edit with a new operation ID and the server revision.
+   Sync again to apply the queued change if the revision still matches.
+
+| Route | Purpose |
+| --- | --- |
+| `GET /incidents` | Return the current server records for the client pull |
+| `POST /operations` | Apply an operation with `opId`, `id`, `base`, `title` and `status` |
+
+An initial create returns 201. An update returns 200. Both preserve the operation
+result for an identical retry. Reusing an operation ID with a different payload
+returns 422. An outdated base revision returns 409 and includes the server copy.
+The API acknowledgment and the local queue update are separate writes. A lost
+response can therefore be retried without committing a second server change.
+
+The app synchronizes on demand. It saves edits locally when the API is offline.
+After a send attempt, finish synchronization or resolve the conflict before
+editing that same pending operation again. The prototype uses a full read on
+sync rather than an incremental feed.
+
 ## Verification
 
 | Scenario | Result |
