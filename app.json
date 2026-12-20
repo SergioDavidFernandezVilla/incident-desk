@@ -1,0 +1,1 @@
+{"expo":{"name":"Incident Desk","slug":"incident-desk","version":"1.0.0","orientation":"portrait","android":{"package":"dev.incidents.local"},"plugins":["expo-sqlite"],"web":{"bundler":"metro"}}}

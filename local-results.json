@@ -1,0 +1,39 @@
+{
+  "environment": "Windows, Node.js 24, loopback HTTP, on-disk SQLite",
+  "runs": [
+    {
+      "offline": 200,
+      "synced": 200,
+      "reopen_to_drain_ms": 3656.54,
+      "requests": 100,
+      "replays": 99,
+      "rows": 1,
+      "version": 1,
+      "conflicts": 2,
+      "resolved": 2
+    },
+    {
+      "offline": 200,
+      "synced": 200,
+      "reopen_to_drain_ms": 3600.15,
+      "requests": 100,
+      "replays": 99,
+      "rows": 1,
+      "version": 1,
+      "conflicts": 2,
+      "resolved": 2
+    },
+    {
+      "offline": 200,
+      "synced": 200,
+      "reopen_to_drain_ms": 3636.38,
+      "requests": 100,
+      "replays": 99,
+      "rows": 1,
+      "version": 1,
+      "conflicts": 2,
+      "resolved": 2
+    }
+  ],
+  "median_drain_ms": 3636.38
+}
